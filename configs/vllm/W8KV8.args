@@ -1,0 +1,4 @@
+# V2：权重 FP8（Marlin W8A16）+ KV cache FP8（FlashInfer）
+--max-model-len 40960
+--quantization fp8_per_tensor
+--kv-cache-dtype fp8

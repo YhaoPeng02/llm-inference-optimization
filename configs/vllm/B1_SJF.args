@@ -1,0 +1,8 @@
+# V4-1（文档 §2.1 LPT 的在线版）：等待队列按未命中 token 数最短优先（SJF/SRPT）+ 老化 1 s，插件 vllm_patches/order_scheduler.py
+# 由 queue_v4.sh 设 VLLM_ORDER=sjf
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--async-scheduling
+--scheduler-cls vllm_patches.order_scheduler.OrderScheduler

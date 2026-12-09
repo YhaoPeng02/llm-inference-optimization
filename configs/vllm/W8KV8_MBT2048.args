@@ -1,0 +1,5 @@
+# V2：W8KV8 + 每步 token 预算 2048（W8 的 prefill 变慢，看缩小分块能否压住 TPOT 尾部）
+--max-model-len 40960
+--quantization fp8_per_tensor
+--kv-cache-dtype fp8
+--max-num-batched-tokens 2048

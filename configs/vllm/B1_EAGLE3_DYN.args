@@ -1,0 +1,7 @@
+# V3-B（类比投机节流）：EAGLE-3，按 batch 大小定投机长度——小 batch 3 个、中等 2 个、大 batch 1 个
+# 拐点来自 B1_EAGLE3 聊天负载：约 20 条并发以内 EAGLE-3 降 TPOT，约 38 条以上反而更慢
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--speculative-config '{"method":"eagle3","model":"${MODELS}/Qwen3-14B_eagle3","num_speculative_tokens":3,"num_speculative_tokens_per_batch_size":[[1,16,3],[17,32,2],[33,1024,1]]}'

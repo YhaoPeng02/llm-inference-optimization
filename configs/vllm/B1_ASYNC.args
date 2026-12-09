@@ -1,0 +1,6 @@
+# F（类比解耦前端）：下一步的 CPU 调度与当前 GPU 步重叠执行
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--async-scheduling

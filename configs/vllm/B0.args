@@ -1,0 +1,4 @@
+# B0：vLLM 默认配置（V1 引擎默认已开启 prefix caching、chunked prefill、CUDA Graph）
+# 每行写 vllm serve 的参数，# 后为注释。--served-model-name / --port / --seed 由 scripts/vllm.sh 统一加。
+# 只固定上下文长度：agent 负载上下文接近 32k，Qwen3-14B 原生支持 40960。
+--max-model-len 40960

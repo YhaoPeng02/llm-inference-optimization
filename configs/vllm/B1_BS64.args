@@ -1,0 +1,6 @@
+# E（类比大页）：KV 块从 16 token 增到 64，页表查找次数减少；代价是前缀缓存粒度变粗、尾块浪费变多
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--block-size 64

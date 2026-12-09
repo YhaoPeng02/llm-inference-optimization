@@ -1,0 +1,8 @@
+# V3-A 诊断：插件只记账（VLLM_SLACK_OFF=1）+ decode 优先排序（VLLM_DECODE_FIRST=1），由 queue_v3c.sh 设环境变量
+# 静态上限仍是 2048；只在有 decode 接近 TPOT 截止期时缩小本步 prefill
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--async-scheduling
+--scheduler-cls vllm_patches.slack_scheduler.SlackScheduler

@@ -1,0 +1,6 @@
+# B1 + n-gram 投机解码（从 prompt/历史里找重复片段当草稿，无需草稿模型）
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--speculative-config '{"method":"ngram","num_speculative_tokens":4,"prompt_lookup_max":4,"prompt_lookup_min":2}'

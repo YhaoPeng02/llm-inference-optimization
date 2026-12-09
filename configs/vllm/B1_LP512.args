@@ -1,0 +1,7 @@
+# V4-1（文档 §2.1 均匀微任务 / 防掉队）：单个请求每步 prefill 最多 512 token，长 prompt 不再独占一步，
+# 剩余预算留给排在后面的短 prompt（类比把大任务切成均匀 tile、让空闲 worker 领下一块）。总预算仍 2048
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--long-prefill-token-threshold 512

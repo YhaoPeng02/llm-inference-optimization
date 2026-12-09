@@ -1,0 +1,8 @@
+# V3-A：余量驱动的 prefill 预算（类比 EDF / slack stealing），插件见 vllm_patches/slack_scheduler.py
+# 静态上限仍是 2048；只在有 decode 接近 TPOT 截止期时缩小本步 prefill
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--async-scheduling
+--scheduler-cls vllm_patches.slack_scheduler.SlackScheduler
