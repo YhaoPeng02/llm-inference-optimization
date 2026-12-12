@@ -1,0 +1,7 @@
+# V4-1 变体：每请求上限 256，且自适应——上限不低于 2048 / (排队+运行请求数)，请求少时不切碎
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--long-prefill-token-threshold 256
+--long-prefill-token-threshold-adaptive

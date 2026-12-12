@@ -1,0 +1,8 @@
+# Simulator (kvsim/, experiments/, tests/test_sim.py): Python >= 3.10 standard library only.
+
+# Serving experiments (scripts/vllm.sh setup installs these into a dedicated venv):
+vllm==0.34.0          # brings torch (2.14, CUDA 13.0), flashinfer, triton, transformers
+httpx
+huggingface_hub
+# optional
+lm-eval[api]          # scripts/vllm.sh acc (GSM8K)

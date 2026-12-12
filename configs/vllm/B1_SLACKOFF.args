@@ -1,0 +1,8 @@
+# V3-A 对照：同一插件，VLLM_SLACK_OFF=1（只记账不改预算），衡量插件本身的开销；应与 B1 相同
+# 静态上限仍是 2048；只在有 decode 接近 TPOT 截止期时缩小本步 prefill
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--async-scheduling
+--scheduler-cls vllm_patches.slack_scheduler.SlackScheduler

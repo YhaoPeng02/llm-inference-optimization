@@ -1,0 +1,7 @@
+# A 的真机验证（粗近似）：每步最多 256 token → 有 prefill 的步也约 30 ms，低于 50 ms SLO
+# kvsim 预测"把步时间压到 SLO 以下"能大幅提高 shared_prefix 的 λ*；若真机上 256 也无收益，说明 kvsim 的机制不成立
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 256
+--max-num-seqs 256

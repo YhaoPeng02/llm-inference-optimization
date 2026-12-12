@@ -1,0 +1,6 @@
+# V2：W8（Marlin W8A16）+ 强制 FlashInfer + 2048 token 预算，KV 保持 bf16
+# B0FI 显示 KV8 的收益全来自 FlashInfer 后端，FP8 KV 本身无收益（KV 容量本来就够，抢占为 0）
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048

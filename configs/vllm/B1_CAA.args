@@ -1,0 +1,8 @@
+# V4-2（文档 §2.2 缓存亲和 / wave grouping）：vLLM 0.34 内置的缓存感知准入——等待队列前 64 个里，前缀已在 KV 缓存中的先准入
+# 阈值 0：默认 0.5 表示 KV 用量过半才启用，而本项目 KV 从不紧张（用量远低于一半），不设 0 就等于没开
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--cache-aware-admission-window 64
+--cache-aware-admission-threshold 0

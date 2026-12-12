@@ -1,0 +1,5 @@
+# B1（2026-12-01 定）：权重 FP8（Marlin W8A16）+ FlashInfer + 每步 2048 token，KV bf16。与 W8FI_MBT2048 相同
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048

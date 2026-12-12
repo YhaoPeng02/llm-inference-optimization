@@ -1,0 +1,7 @@
+# V4-1 开销对照：同一插件，VLLM_ORDER=fcfs（只记账不重排），应与 B1 相同
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--async-scheduling
+--scheduler-cls vllm_patches.order_scheduler.OrderScheduler

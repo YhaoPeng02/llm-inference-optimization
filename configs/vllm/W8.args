@@ -1,0 +1,4 @@
+# V2：权重 FP8（在线量化；A800 无 FP8 张量核，vLLM 用 Marlin 做 W8A16，权重读取量减半）
+# 需另做精度检查
+--max-model-len 40960
+--quantization fp8_per_tensor

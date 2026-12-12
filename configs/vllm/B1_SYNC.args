@@ -1,0 +1,7 @@
+# V4-3（文档 §2.3 io_uring 式重叠）消融：关掉异步调度（CPU 调度与 GPU 步不再重叠），量化 vLLM 默认已拿到的重叠收益
+# 单卡无 TP/EP 通信，文档里的计算-通信重叠在这里只剩 CPU-GPU 重叠这一项
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--no-async-scheduling

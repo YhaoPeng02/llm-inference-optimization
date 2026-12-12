@@ -1,0 +1,21 @@
+# run outputs (scripts write here; curated results live in measurements/)
+results/
+data/
+*.tar.gz
+*.out
+nohup.out
+# profiler artefacts
+*.nsys-rep
+*.sqlite
+*.ncu-rep
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

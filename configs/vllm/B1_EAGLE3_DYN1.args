@@ -1,0 +1,7 @@
+# V3-B：投机长度表 3/1/1——小 batch 投 3 个，17 条以上只投 1 个
+# 依据（单 seed）：0.75× 时 17–32 投 1 个（DYN0）优于投 2 个（DYN）；1.0× 时 33+ 投 1 个（DYN）优于不投（DYN0）
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--speculative-config '{"method":"eagle3","model":"${MODELS}/Qwen3-14B_eagle3","num_speculative_tokens":3,"num_speculative_tokens_per_batch_size":[[1,16,3],[17,1024,1]]}'

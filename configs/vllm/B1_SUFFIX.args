@@ -1,0 +1,7 @@
+# V4-4（文档 §2.4 树形多路径验证）：vLLM 0.34 的 EAGLE 不支持草稿树；可用的树形方法是 suffix decoding
+# （请求自身 + 跨请求语料的后缀树匹配），无需草稿模型。4 个草稿 token，与 n-gram / EAGLE-3 在聊天负载上对比
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--speculative-config '{"method":"suffix","num_speculative_tokens":4}'

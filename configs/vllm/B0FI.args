@@ -1,0 +1,7 @@
+# V2 归因：B0 + 强制 FlashInfer 注意力后端，KV 仍是 bf16
+# 目的：KV8 日志显示自动换成了 FLASHINFER（B0/W8 用的是 FLASH_ATTN）。
+#   B0FI vs B0  = 后端本身的贡献；  KV8 vs B0FI = FP8 KV 本身的贡献。
+# 启动后检查日志里有 "Using FLASHINFER attention backend"，并且 kv_cache_dtype=torch.bfloat16。
+# 若 vLLM 版本不认 --attention-backend，改用环境变量 VLLM_ATTENTION_BACKEND=FLASHINFER。
+--max-model-len 40960
+--attention-backend FLASHINFER

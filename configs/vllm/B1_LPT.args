@@ -1,0 +1,8 @@
+# V4-1 反向对照：文档原样的 LPT（未命中 token 最多的先准入）+ 老化 1 s。LPT 优化的是批处理完工时间，预期伤 P99 TTFT
+# 由 queue_v4.sh 设 VLLM_ORDER=lpt
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--async-scheduling
+--scheduler-cls vllm_patches.order_scheduler.OrderScheduler

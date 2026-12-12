@@ -1,0 +1,6 @@
+# V3-B 变体：大 batch 时完全不投机（0 个草稿 token）。若 vLLM 不接受 0，服务会启动失败，队列继续
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--speculative-config '{"method":"eagle3","model":"${MODELS}/Qwen3-14B_eagle3","num_speculative_tokens":3,"num_speculative_tokens_per_batch_size":[[1,16,3],[17,32,1],[33,1024,0]]}'

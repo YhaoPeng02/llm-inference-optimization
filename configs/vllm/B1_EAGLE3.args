@@ -1,0 +1,6 @@
+# B1 + EAGLE-3 投机解码（草稿头由 bash scripts/vllm.sh data 下载到模型目录旁）
+--max-model-len 40960
+--quantization fp8_per_tensor
+--attention-backend FLASHINFER
+--max-num-batched-tokens 2048
+--speculative-config '{"method":"eagle3","model":"${MODELS}/Qwen3-14B_eagle3","num_speculative_tokens":3}'

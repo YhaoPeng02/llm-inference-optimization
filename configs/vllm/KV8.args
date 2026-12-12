@@ -1,0 +1,3 @@
+# V2：KV cache FP8（KV 读取量和容量都减半；Ampere 上 FLASH_ATTN 不支持 FP8 KV，看日志实际用了哪个后端）
+--max-model-len 40960
+--kv-cache-dtype fp8
